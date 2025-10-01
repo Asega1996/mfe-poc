@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+$nav-bg: #1e1e1e;
+$link-color: #ffffff;
+$link-hover: #61dafb;
+$font-family: "Roboto", sans-serif;
+
+.navbar {
+  background-color: $nav-bg;
+  color: $link-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-family: $font-family;
+  position: relative;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &__logo {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #61dafb;
+    }
+
+    &__title {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+  }
+
+  &__links {
+    display: flex;
+    gap: 1rem;
+
+    &__link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $link-color;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $link-hover;
+      }
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    &.active {
+      display: flex;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    cursor: pointer;
+    color: $link-color;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__links {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: $nav-bg;
+      flex-direction: column;
+      width: 200px;
+      display: none;
+      padding: 0.5rem 0;
+
+      &__link {
+        padding: 0.5rem 1rem;
+      }
+
+      &.active {
+        display: flex;
+      }
+    }
+  }
+}
