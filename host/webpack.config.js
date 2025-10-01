@@ -1,0 +1,49 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import webpack from 'webpack';
+
+const { container } = webpack;
+const { ModuleFederationPlugin } = container;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default {
+    mode: 'development',
+    entry: './src/bootstrap.ts',
+    output: {
+        publicPath: 'auto',
+        path: path.resolve(__dirname, 'dist'),
+        clean: true
+    },
+    devServer: {
+        port: 3000,
+        historyApiFallback: true
+    },
+    resolve: {
+        extensions: ['.ts', '.js']
+    },
+    module: {
+        rules: [
+            { test: /\.ts$/, loader: 'ts-loader', exclude: /node_modules/ }
+        ]
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            template: './src/index.html'
+        }),
+        new ModuleFederationPlugin({
+            name: 'host',
+            remotes: {
+                mfe_navbar: 'mfe_navbar@http://localhost:3001/remoteEntry.js',
+                mfe_dashboard: 'mfe_dashboard@http://localhost:3002/remoteEntry.js'
+            },
+            shared: {
+                react: { singleton: true, eager: true },
+                'react-dom': { singleton: true, eager: true },
+                vue: { singleton: true, eager: true }
+            }
+        })
+    ]
+};
