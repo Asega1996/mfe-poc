@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import webpack from 'webpack';
+import { DEV_SERVER_CONFIG } from './config/dev-server.js';
 
 const { container } = webpack;
 const { ModuleFederationPlugin } = container;
@@ -18,8 +19,8 @@ export default {
         clean: true
     },
     devServer: {
-        port: 3000,
-        historyApiFallback: true
+        port: DEV_SERVER_CONFIG.PORT,
+        historyApiFallback: DEV_SERVER_CONFIG.HISTORY_API_FALLBACK
     },
     resolve: {
         extensions: ['.ts', '.js', '.jsx', '.tsx']
