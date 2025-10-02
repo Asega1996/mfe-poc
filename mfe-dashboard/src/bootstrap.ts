@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import App from './app/App.vue'
+import './assets/styles/global.scss';
 
 const mount = (el: Element) => {
     createApp(App).mount(el)
