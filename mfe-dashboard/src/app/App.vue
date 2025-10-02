@@ -9,16 +9,40 @@
       This is an application built with Vue 3, designed as a Micro Frontend (MFE).
     </p>
 
-    <button class="dashboard__button" @click="onClick">
-      Click me
-    </button>
+    <div class="dashboard__buttons">
+      <button class="dashboard__button" @click="incrementByClick">
+        Increment
+      </button>
+
+      <button
+        v-if="counterValue > 0"
+        class="dashboard__button dashboard__button--reset"
+        @click="resetCounterValue"
+      >
+        Reset
+      </button>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { useStore } from "@/composables/useStore";
+import { incrementCounter, resetCounter } from "@/store/slices/counter";
+import { ref } from "vue";
 import "./App.scss";
 
-function onClick() {
-  alert('This is a micro frontend built with Vue!');
-}
+
+const store = useStore();
+const counterValue = ref(store.getState().counter.count);
+
+const incrementByClick = () => {
+  store.dispatch(incrementCounter());
+  counterValue.value = store.getState().counter.count;
+};
+
+const resetCounterValue = () => {
+  store.dispatch(resetCounter());
+  counterValue.value = store.getState().counter.count;
+};
+
 </script>

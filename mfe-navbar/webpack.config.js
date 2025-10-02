@@ -34,8 +34,10 @@ export default {
             filename: 'remoteEntry.js',
             exposes: { './Navbar': './src/bootstrap.tsx' },
             shared: {
-                react: { singleton: true, requiredVersion: '^18.0.0' },
-                'react-dom': { singleton: true, requiredVersion: '^18.0.0' }
+                react: { singleton: true, strictVersion: true },
+                'react-dom': { singleton: true, strictVersion: true },
+                '@reduxjs/toolkit': { singleton: true, strictVersion: true },
+                'react-redux': { singleton: true, strictVersion: true }
             }
         }),
         new HtmlWebpackPlugin({

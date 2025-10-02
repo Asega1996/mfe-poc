@@ -22,11 +22,21 @@ export default {
         historyApiFallback: true
     },
     resolve: {
-        extensions: ['.ts', '.js']
+        extensions: ['.ts', '.js', '.jsx', '.tsx']
     },
     module: {
         rules: [
-            { test: /\.ts$/, loader: 'ts-loader', exclude: /node_modules/ }
+            {
+                test: /\.ts$/,
+                loader: 'ts-loader',
+                exclude: /node_modules/,
+                options: { appendTsSuffixTo: [/\.vue$/] }
+            },
+            {
+                test: /\.(js|jsx)$/,
+                loader: 'babel-loader',
+                exclude: /node_modules/
+            }
         ]
     },
     plugins: [
@@ -40,9 +50,10 @@ export default {
                 mfe_dashboard: 'mfe_dashboard@http://localhost:3002/remoteEntry.js'
             },
             shared: {
-                react: { singleton: true, eager: true },
-                'react-dom': { singleton: true, eager: true },
-                vue: { singleton: true, eager: true }
+                react: { singleton: true, strictVersion: true },
+                'react-dom': { singleton: true, strictVersion: true },
+                vue: { singleton: true, strictVersion: true },
+                'react-redux': { singleton: true, strictVersion: true },
             }
         })
     ]

@@ -8,7 +8,6 @@ import { DEV_SERVER_CONFIG } from './config/dev-server.js';
 const { container } = webpack;
 const { ModuleFederationPlugin } = container;
 
-// Para ESM en Windows y poder usar __dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -65,7 +64,8 @@ export default {
                 './Dashboard': './src/bootstrap.ts'
             },
             shared: {
-                vue: { singleton: true, eager: true }
+                vue: { singleton: true, strictVersion: true },
+                '@reduxjs/toolkit': { singleton: true, strictVersion: true }
             }
         })
     ]
